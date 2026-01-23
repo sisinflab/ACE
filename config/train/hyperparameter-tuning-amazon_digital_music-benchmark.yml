@@ -1,0 +1,339 @@
+reader:
+  loading_strategy: dataset
+  data_type: transaction
+  reading_method: local
+  local_path: datasets/amazon_digital_music/amazon_digital_music.inter 
+  rating_type: explicit
+  sep: '\t'
+  labels:
+    user_id_label: user_id:token
+    item_id_label: track_id:token
+    rating_label: rating:float
+    timestamp_label: timestamp:float
+  dtypes:
+    user_id_type: int64
+    item_id_type: int64
+    rating_type: float32
+    timestamp_type: float64
+writer:
+  dataset_name: Amazon Digital Music
+  writing_method: local
+  local_experiment_path: experiment/test/amazon_digital_music
+  save_split: True
+  split:
+    labels:
+      user_id_label: user_id:token
+      item_id_label: track_id:token
+      rating_label: rating:float
+      timestamp_label: timestamp:float
+splitter:
+  test_splitting:
+    strategy: temporal_holdout
+    ratio: 0.1
+dashboard:
+  wandb:
+    enabled: True
+    team: <your_wandb_team>
+    project: <your_wandb_project>
+    group: Amazon Digital Music - Benchmark
+    upload_checkpoints: False
+    api_key: <your_wandb_api_key>
+  codecarbon:
+    enabled: True
+    save_to_file: True
+    output_dir: experiment/test/amazon_digital_music/codecarbon_logs
+models:
+  LightGCN:
+    meta:
+      save_model: True
+    optimization:
+      strategy: grid
+      device: cuda
+      parallel_trials: 1
+      checkpoint_to_keep: 1
+    early_stopping:
+      monitor: score
+      patience: 20
+      grace_period: 20
+    embedding_size: 512
+    n_layers: 3
+    weight_decay: 0
+    batch_size: 4096
+    epochs: 300
+    learning_rate: 1.0e-3
+  SGL:
+    meta:
+      save_model: True
+    optimization:
+      strategy: grid
+      device: cuda
+      parallel_trials: 1
+      checkpoint_to_keep: 1
+    early_stopping:
+      monitor: score
+      patience: 20
+      grace_period: 20
+    embedding_size: 512
+    n_layers: 3
+    learning_rate: 1.0e-4
+    reg_weight: 1.0e-4
+    ssl_reg: 0.05
+    ssl_temp: 0.2
+    ssl_ratio: 0.2
+    batch_size: 4096
+    epochs: 300
+    aug_type: ED
+    weight_decay: 0
+  XSimGCL:
+    meta:
+      save_model: True
+    optimization:
+      strategy: grid
+      device: cuda
+      parallel_trials: 1
+      checkpoint_to_keep: 1
+    early_stopping:
+      monitor: score
+      patience: 20
+      grace_period: 20
+    embedding_size: 512
+    n_layers: 3
+    reg_weight: 1.0e-3
+    lambda_: 0.2
+    eps: 0.2
+    temperature: 0.2
+    layer_cl: 2
+    negative_num: 1
+    weight_decay: 0
+    batch_size: 4096
+    learning_rate: 1.0e-4
+    epochs: 300
+  EGCF:
+    meta:
+      save_model: True
+    optimization:
+      strategy: grid
+      device: cuda
+      parallel_trials: 1
+      checkpoint_to_keep: 1
+    early_stopping:
+      monitor: score
+      patience: 20
+      grace_period: 20
+    embedding_size: 512
+    n_layers: 2
+    reg_weight: 0.0001
+    ssl_lambda: 0.1
+    temperature: 0.1
+    mode: parallel
+    weight_decay: 0
+    batch_size: 4096
+    epochs: 300
+    learning_rate: 1.0e-5
+  LightCCF:
+    meta:
+      save_model: True
+    optimization:
+      strategy: grid
+      device: cuda
+      parallel_trials: 1
+      checkpoint_to_keep: 1
+    early_stopping:
+      monitor: score
+      patience: 20
+      grace_period: 20
+    embedding_size: 128
+    n_layers: 0
+    reg_weight: 0.0001
+    na_weight: 1
+    temperature: 0.22
+    batch_size: 4096
+    epochs: 300
+    learning_rate: 1.0e-3
+    weight_decay: 0
+  UltraGCN:
+    meta:
+      save_model: True
+    optimization:
+      strategy: grid
+      device: cuda
+      parallel_trials: 1
+      checkpoint_to_keep: 1
+    early_stopping:
+      monitor: score
+      patience: 20
+      grace_period: 20
+    embedding_size: 512
+    w1: 1.0e-7
+    w2: 1.0
+    w3: 1.0e-7
+    w4: 1.0
+    negative_weight: 200
+    gamma: 1.0e-2
+    lambda_: 1.0e-3
+    ii_neighbor_num: 20
+    initial_weight: 5.0e-4
+    negative_num: 50
+    batch_size: 1024
+    epochs: 300
+    learning_rate: 1.0e-3
+    weight_decay: 0
+  LightGCL:
+    meta:
+      save_model: True
+    optimization:
+      strategy: grid
+      device: cuda
+      parallel_trials: 1
+      checkpoint_to_keep: 1
+    early_stopping:
+      monitor: score
+      patience: 20
+      grace_period: 20
+    embedding_size: 512
+    n_layers: 3
+    svd_q: 3
+    temp: 0.2
+    lambda_1: 0.2
+    lambda_2: 0.00001
+    dropout: 0.1
+    learning_rate: 1.0e-3
+    batch_size: 4096
+    weight_decay: 0
+    epochs: 300
+  FM:
+    meta:
+      save_model: True
+    optimization:
+      strategy: grid
+      device: cuda
+      parallel_trials: 1
+      checkpoint_to_keep: 1
+    early_stopping:
+      monitor: score
+      patience: 20
+      grace_period: 20
+    embedding_size: 512
+    reg_weight: 1.0e-4
+    batch_size: 4096
+    epochs: 300
+    learning_rate: 0.001
+    neg_samples: 1
+    weight_decay: 0
+  AFM:
+    meta:
+      save_model: True
+    optimization:
+      strategy: grid
+      device: cuda
+      parallel_trials: 1
+      checkpoint_to_keep: 1
+    early_stopping:
+      monitor: score
+      patience: 20
+      grace_period: 20
+    embedding_size: 512
+    attention_size: 16
+    dropout: 0.1
+    reg_weight: 1.0e-4
+    batch_size: 4096
+    epochs: 300
+    learning_rate: 0.001
+    neg_samples: 1
+    weight_decay: 0
+  DCNv2:
+    meta:
+      save_model: True
+    optimization:
+      strategy: grid
+      device: cuda
+      parallel_trials: 1
+      checkpoint_to_keep: 1
+    early_stopping:
+      monitor: score
+      patience: 20
+      grace_period: 20
+    embedding_size: 512
+    mlp_hidden_size: [[512, 256, 128]]
+    cross_layer_num: 2
+    dropout: 0.1
+    model_structure: parallel
+    use_mixed: True
+    expert_num: 4
+    low_rank: 64
+    reg_weight: 1.0e-4
+    weight_decay: 0
+    batch_size: 4096
+    epochs: 300
+    learning_rate: 0.001
+    neg_samples: 1
+  WideAndDeep:
+    meta:
+      save_model: True
+    optimization:
+      strategy: grid
+      device: cuda
+      parallel_trials: 1
+      checkpoint_to_keep: 1
+    early_stopping:
+      monitor: score
+      patience: 20
+      grace_period: 20
+    embedding_size: 64
+    mlp_hidden_size: [[512, 256, 128]]
+    dropout: 0.1
+    reg_weight: 1.0e-4
+    weight_decay: 0
+    batch_size: 4096
+    epochs: 300
+    learning_rate: 0.0001
+    neg_samples: 1
+  ACE:
+    meta:
+      save_model: True
+    optimization:
+      strategy: grid
+      device: cuda
+      parallel_trials: 1
+      checkpoint_to_keep: 1
+    early_stopping:
+      monitor: score
+      patience: 20
+      grace_period: 20
+    embedding_size: 512
+    n_layers: 0
+    reg_weight: 0.0001
+    na_weight: 1
+    temperature: 0.22
+    alpha: 1
+    beta: 1
+    gamma: 1
+    delta: 1
+    batch_size: 4096
+    epochs: 300
+    learning_rate: 1.0e-3
+    weight_decay: 0
+evaluation:
+  full_evaluation_on_report: True
+  validation_metric: nDCG@10
+  top_k: [5, 10, 20, 50]
+  metrics: [nDCG, Recall, EPC, Gini]
+  strategy: sampled
+  num_negatives: 100
+  batch_size: 1024
+  seed: 42
+  stat_significance:
+    wilcoxon_test: True
+    paired_t_test: True
+    corrections:
+      bonferroni: True
+general:
+  custom_models: custom_models
+  device: cuda
+  cuda_visible_devices: [0]
+  time_report: False
+  callback:
+    callback_path: callbacks/va_amazon.py
+    callback_name: EnrichDatasetWithVA
+    kwargs:
+      n_context_bins: 20
